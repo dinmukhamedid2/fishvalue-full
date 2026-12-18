@@ -1,0 +1,8 @@
+body { background-color: #f8fafc; color: #0f172a; }
+.fv-navbar { background-color: #0b2545; }
+.fv-hero { background: linear-gradient(135deg, #0b2545 0%, #134074 55%, #1d6fa5 100%); }
+.fv-accent-badge { background-color: #10b981; color: #fff; }
+.fv-btn-accent { background-color: #10b981; border-color: #10b981; color: #fff; }
+.fv-btn-accent:hover { background-color: #059669; border-color: #059669; color: #fff; }
+.fv-card { border: 0; border-radius: 12px; box-shadow: 0 4px 16px rgba(11, 37, 69, 0.06); }
+.fv-kpi-value { color: #0b2545; font-weight: 700; }
