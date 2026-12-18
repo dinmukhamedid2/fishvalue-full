@@ -1,25 +1,27 @@
 # FishValue
 
-Spring Boot application for managing fish product supply and sales.
+Веб-приложение для оптовой торговли рыбной продукцией и управления поставками (валюта — ₸). Проект разработан на Java и Spring Boot с подключением к базе данных PostgreSQL.
 
-## Requirements
+## Что реализовано
 
-- Java 21
-- PostgreSQL
+- **Авторизация и роли:** регистрация и вход с хешированием паролей (BCrypt), разделение прав для 4 ролей (`ADMIN`, `SUPPLIER`, `BUYER`, `LOGISTICS_MANAGER`).
+- **Каталог товаров:** добавление позиций поставщиками, поиск, фильтрация по категориям и сортировка по цене.
+- **Склад и заказы:** оформление заказа покупателем с автоматическим списанием остатков со склада, контроль минимального порога остатков и запись истории изменения цен.
+- **Доставка и аналитика:** отслеживание статусов доставки, расчёт базовой статистики по выручке/заказам и подбор выгодного предложения от поставщика по цене, стоимости и времени доставки.
+
+## Стек
+
+- Java 21, Spring Boot 3 (Web, Data JPA, Security, Validation)
+- PostgreSQL 16, pgAdmin 4
+- Thymeleaf, Bootstrap 5, HTML/CSS
 - Maven
 
-## Database configuration
+## Запуск проекта
 
-Create a PostgreSQL database named `fishvalue_db` and apply the schema in
-`sql/01_schema.sql`. The demo data in `sql/02_seed_demo.sql` is optional.
-
-Set `DB_PASSWORD` to the password for the PostgreSQL user before starting the
-application. The username defaults to `postgres`; override it with
-`DB_USERNAME` if needed.
-
-On PowerShell:
-
-```powershell
-$env:DB_PASSWORD = "your-database-password"
-mvn spring-boot:run
-```
+1. Создать в PostgreSQL базу данных `fishvalue_db`.
+2. Выполнить в pgAdmin 4 два скрипта по очереди:
+   - `sql/01_schema.sql` — создание таблиц и связей;
+   - `sql/02_seed_demo.sql` — заполнение категорий, ролей и тестовых записей.
+3. В файле `src/main/resources/application.properties` указать свой логин и пароль от PostgreSQL.
+4. Запустить `FishValueApplication.java` в VS Code или выполнить `mvn spring-boot:run`.
+5. Открыть в браузере `http://localhost:8080/`.
